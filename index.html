@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Cinta untuk Lulu ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                screens: {
+                    'xs': '375px',
+                    'sm': '640px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1280px',
+                    '2xl': '1536px',
+                },
+                extend: {}
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        .font-dancing { font-family: 'Dancing Script', cursive; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        
+        /* Animasi latar belakang galaksi */
+        @keyframes galaxyFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(-40px) rotate(180deg); }
+            75% { transform: translateY(-20px) rotate(270deg); }
+        }
+        
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        @keyframes nebulaFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Animasi teks mengambang seperti di luar angkasa */
+        @keyframes spaceFloating {
+            0% { 
+                transform: translateY(0px) translateX(0px) translateZ(0px) rotateX(0deg) rotateY(0deg);
+                text-shadow: 0 0 20px rgba(255, 182, 193, 0.8);
+                opacity: 1;
+            }
+            25% { 
+                transform: translateY(-20px) translateX(15px) translateZ(10px) rotateX(5deg) rotateY(2deg);
+                text-shadow: 0 0 35px rgba(255, 105, 180, 0.9);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-35px) translateX(-10px) translateZ(20px) rotateX(-3deg) rotateY(-5deg);
+                text-shadow: 0 0 50px rgba(255, 20, 147, 1);
+                opacity: 1;
+            }
+            75% { 
+                transform: translateY(-15px) translateX(-20px) translateZ(5px) rotateX(8deg) rotateY(3deg);
+                text-shadow: 0 0 40px rgba(199, 21, 133, 0.9);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0px) translateX(0px) translateZ(0px) rotateX(0deg) rotateY(0deg);
+                text-shadow: 0 0 25px rgba(255, 182, 193, 0.8);
+                opacity: 1;
+            }
+        }
+        
+        /* Animasi transisi halus untuk pergantian teks */
+        @keyframes textTransition {
+            0% {
+                opacity: 1;
+                transform: translateX(0px) scale(1);
+                filter: blur(0px);
+            }
+            25% {
+                opacity: 0.7;
+                transform: translateX(-50px) scale(0.95);
+                filter: blur(2px);
+            }
+            50% {
+                opacity: 0;
+                transform: translateX(-100px) scale(0.8);
+                filter: blur(5px);
+            }
+            51% {
+                opacity: 0;
+                transform: translateX(100px) scale(0.8);
+                filter: blur(5px);
+            }
+            75% {
+                opacity: 0.7;
+                transform: translateX(50px) scale(0.95);
+                filter: blur(2px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0px) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes messageGlow {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(255, 182, 193, 0.4);
+                transform: translateY(0px) scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 50px rgba(255, 105, 180, 0.8);
+                transform: translateY(-5px) scale(1.02);
+            }
+        }
+        
+        /* Partikel cinta */
+        @keyframes loveParticle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(20px) rotate(45deg) scale(0.8);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translateY(50vh) translateX(-30px) rotate(180deg) scale(1.2);
+            }
+            90% {
+                opacity: 0.6;
+                transform: translateY(10vh) translateX(40px) rotate(315deg) scale(1);
+            }
+            100% {
+                transform: translateY(-10vh) translateX(0) rotate(360deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+        
+        /* Efek aurora */
+        @keyframes aurora {
+            0%, 100% { 
+                background: linear-gradient(45deg, 
+                    rgba(255, 105, 180, 0.3), 
+                    rgba(138, 43, 226, 0.2),
+                    rgba(75, 0, 130, 0.3),
+                    rgba(255, 20, 147, 0.2)
+                );
+            }
+            25% { 
+                background: linear-gradient(45deg, 
+                    rgba(138, 43, 226, 0.3), 
+                    rgba(75, 0, 130, 0.2),
+                    rgba(255, 20, 147, 0.3),
+                    rgba(255, 105, 180, 0.2)
+                );
+            }
+            50% { 
+                background: linear-gradient(45deg, 
+                    rgba(75, 0, 130, 0.3), 
+                    rgba(255, 20, 147, 0.2),
+                    rgba(255, 105, 180, 0.3),
+                    rgba(138, 43, 226, 0.2)
+                );
+            }
+            75% { 
+                background: linear-gradient(45deg, 
+                    rgba(255, 20, 147, 0.3), 
+                    rgba(255, 105, 180, 0.2),
+                    rgba(138, 43, 226, 0.3),
+                    rgba(75, 0, 130, 0.2)
+                );
+            }
+        }
+        
+        /* Base styling untuk semua device */
+        .galaxy-bg {
+            background: radial-gradient(ellipse at center, #1a0b3d 0%, #0d051f 70%, #000 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+        }
+        
+        /* Fix untuk viewport height pada mobile */
+        @supports (-webkit-touch-callout: none) {
+            .galaxy-bg {
+                min-height: -webkit-fill-available;
+            }
+        }
+        
+        .aurora-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            animation: aurora 15s ease-in-out infinite;
+            opacity: 0.6;
+        }
+        
+        .space-floating {
+            animation: spaceFloating 8s ease-in-out infinite;
+            perspective: 1000px;
+        }
+        
+        .text-transition {
+            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .glowing-container {
+            animation: messageGlow 4s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            perspective: 1000px;
+        }
+        
+        .love-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: loveParticle 12s linear infinite;
+            font-size: 1.5rem;
+            color: #ff69b4;
+            text-shadow: 0 0 10px #ff1493;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: starTwinkle 3s ease-in-out infinite;
+        }
+        
+        /* Optimisasi untuk touch device */
+        .cosmic-button {
+            background: linear-gradient(45deg, #ff1493, #8a2be2, #4b0082);
+            background-size: 300% 300%;
+            animation: nebulaFlow 3s ease infinite;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        
+        .cosmic-button:hover, .cosmic-button:active {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.8);
+        }
+        
+        .music-orb {
+            background: radial-gradient(circle at 30% 30%, #ff69b4, #ff1493, #8a2be2);
+            animation: galaxyFloat 4s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        
+        /* Prevent text selection pada elemen interaktif */
+        .text-transition {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        /* Responsif untuk semua device */
+        @media (max-width: 480px) {
+            .space-floating {
+                animation-duration: 6s;
+            }
+            
+            .love-particle {
+                font-size: 1.2rem;
+            }
+            
+            .star {
+                width: 1.5px;
+                height: 1.5px;
+            }
+            
+            .cosmic-button {
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+            }
+            
+            .music-orb {
+                width: 3.5rem;
+                height: 3.5rem;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (min-width: 481px) and (max-width: 768px) {
+            .space-floating {
+                animation-duration: 7s;
+            }
+            
+            .love-particle {
+                font-size: 1.3rem;
+            }
+            
+            .cosmic-button {
+                padding: 0.625rem 1.25rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .space-floating {
+                animation-duration: 8s;
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .space-floating {
+                animation-duration: 8s;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .glowing-container {
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .music-orb {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="galaxy-bg min-h-screen flex items-center justify-center font-poppins relative overflow-hidden">
+    <!-- Aurora Overlay -->
+    <div class="aurora-overlay"></div>
+    
+    <!-- Bintang-bintang -->
+    <div id="stars"></div>
+    
+    <!-- Partikel cinta -->
+    <div id="loveParticles"></div>
+    
+    <!-- Konten Utama -->
+    <div class="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8 text-center relative z-10 max-w-6xl">
+        <!-- Judul Utama -->
+        <h1 class="font-dancing text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-purple-300 space-floating mb-4 sm:mb-6 md:mb-8 px-2">
+            💫 Untuk Lulu Tersayang 💫
+        </h1>
+        
+        <!-- Kontainer Pesan -->
+        <div class="glowing-container bg-white/10 backdrop-blur-lg rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-12 mx-auto max-w-xs sm:max-w-sm md:max-w-lg lg:max-w-2xl xl:max-w-3xl mb-6 sm:mb-8 md:mb-12">
+            <div id="loveMessage" class="font-dancing text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-pink-200 space-floating mb-3 sm:mb-4 md:mb-6 leading-relaxed text-transition px-2">
+                I Love You Lulu ❤️
+            </div>
+            <div id="subMessage" class="font-poppins text-sm xs:text-base sm:text-lg md:text-xl lg:text-xl text-pink-100/90 space-floating leading-relaxed text-transition px-2">
+                Kamu adalah cahaya dalam hidupku, 
+                sumber kebahagiaanku setiap hari. 
+                Terima kasih sudah menjadi bagian terindah dalam hidupku.
+            </div>
+        </div>
+        
+        <!-- Navigasi -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 mb-6 sm:mb-8 md:mb-12 px-2">
+            <button onclick="showLoveMessages()" class="cosmic-button text-white font-medium sm:font-semibold py-2 sm:py-2.5 md:py-3 px-3 sm:px-4 md:px-6 rounded-full hover:scale-105 transition-all duration-300 text-xs sm:text-sm md:text-base whitespace-nowrap">
+                💕 Kata Cinta
+            </button>
+            <button onclick="showMotivation()" class="cosmic-button text-white font-medium sm:font-semibold py-2 sm:py-2.5 md:py-3 px-3 sm:px-4 md:px-6 rounded-full hover:scale-105 transition-all duration-300 text-xs sm:text-sm md:text-base whitespace-nowrap">
+                ⭐ Penyemangat
+            </button>
+            <button onclick="showApology()" class="cosmic-button text-white font-medium sm:font-semibold py-2 sm:py-2.5 md:py-3 px-3 sm:px-4 md:px-6 rounded-full hover:scale-105 transition-all duration-300 text-xs sm:text-sm md:text-base whitespace-nowrap">
+                💔 Maaf
+            </button>
+            <button onclick="showPrayer()" class="cosmic-button text-white font-medium sm:font-semibold py-2 sm:py-2.5 md:py-3 px-3 sm:px-4 md:px-6 rounded-full hover:scale-105 transition-all duration-300 text-xs sm:text-sm md:text-base whitespace-nowrap">
+                🤲 Doa
+            </button>
+        </div>
+    </div>
+    
+    <!-- Kontrol Musik -->
+    <div class="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-20">
+        <button onclick="toggleMusic()" id="musicButton" class="music-orb w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg md:text-xl shadow-2xl hover:scale-110 transition-all duration-300">
+            🎵
+        </button>
+    </div>
+    
+    <!-- Audio -->
+    <audio id="backgroundMusic" loop>
+        <source src="ssstik.io_1758710680576.mp3" type="audio/mpeg">
+        <source src="c:\Users\andrian saputra\Downloads\ssstik.io_1758710680576.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung audio HTML5.
+    </audio>
+
+    <script>
+        // Data pesan-pesan
+        const allMessages = [
+            // Pesan Cinta
+            {
+                main: "I Love You Lulu ❤️",
+                sub: "Kamu adalah cahaya dalam hidupku, sumber kebahagiaanku setiap hari. Terima kasih sudah menjadi bagian terindah dalam hidupku."
+            },
+            {
+                main: "Kamu Sempurna Untukku 💕",
+                sub: "Setiap hari bersamamu adalah berkah. Senyummu mampu mencerahkan hari tergelapku seperti bintang di galaksi yang gelap."
+            },
+            {
+                main: "Selamanya Bersamamu 💖",
+                sub: "Aku ingin menghabiskan setiap detik, setiap nafas, setiap detak jantung bersamamu di antara keindahan alam semesta ini."
+            },
+            {
+                main: "Cinta Tanpa Batas 🌌",
+                sub: "Seperti luasnya jagat raya, begitulah besarnya cintaku padamu. Tak ada yang bisa mengukur kedalamannya."
+            },
+            // Motivasi
+            {
+                main: "Kamu Kuat, Lulu! 💪",
+                sub: "Apapun tantangan yang menghadang, aku yakin kamu bisa melewatinya. Kamu lebih kuat dari yang kamu bayangkan, seperti bintang yang bersinar terang di kegelapan!"
+            },
+            {
+                main: "Jangan Menyerah! ⭐",
+                sub: "Setiap langkah kecil yang kamu ambil membawamu lebih dekat ke impianmu. Aku bangga padamu, bintangku!"
+            },
+            {
+                main: "Kamu Istimewa 🌟",
+                sub: "Dunia ini menjadi tempat yang lebih indah karena ada dirimu. Terus bersinar seperti aurora di langit malam!"
+            },
+            {
+                main: "Mimpi Setinggi Bintang 🚀",
+                sub: "Jangan pernah takut bermimpi besar. Kamu memiliki kekuatan untuk meraih bintang-bintang di langit!"
+            },
+            // Maaf
+            {
+                main: "Maafkan Aku, Sayang 😔",
+                sub: "Jika ada kata-kataku yang menyakiti, jika ada perbuatanku yang salah, aku minta maaf dari lubuk hati terdalam seperti doa yang terbang ke angkasa."
+            },
+            {
+                main: "Aku Menyesal 💔",
+                sub: "Tidak ada yang lebih aku sesali selain melihatmu sedih karena kesalahanku. Maafkan aku, cahaya hidupku."
+            },
+            {
+                main: "Izinkan Aku Memperbaiki 🤝",
+                sub: "Beri aku kesempatan untuk menunjukkan betapa aku menyayangimu dan betapa aku ingin memperbaiki semuanya, seperti bintang yang kembali bersinar."
+            },
+            {
+                main: "Cinta Sejati Maafkan 🕊️",
+                sub: "Cinta sejati adalah tentang memaafkan kesalahan. Aku berharap cinta kita kuat seperti gravitasi yang mengikat planet-planet."
+            },
+            // Doa
+            {
+                main: "Doa untuk Lulu 🤲",
+                sub: "Ya Allah, lindungilah orang yang aku sayangi ini. Berikanlah kesehatan, kebahagiaan, dan keberkahan dalam setiap langkahnya seperti cahaya bintang yang selalu bersinar."
+            },
+            {
+                main: "Semoga Bahagia Selalu 🌙",
+                sub: "Semoga Allah senantiasa memberikan kemudahan dalam setiap urusan, kelancaran dalam setiap rencana, dan kebahagiaan yang mengalir seperti aurora di langit."
+            },
+            {
+                main: "Diberkahi Allah 🕊️",
+                sub: "Semoga kita selalu dalam lindungan-Nya, dan hubungan kita diberkahi hingga akhir hayat seperti bintang yang bersinar abadi."
+            },
+            {
+                main: "Doa di Bawah Bintang 🌟",
+                sub: "Di bawah hamparan bintang ini, aku berdoa agar Allah selalu melindungi dan memberkahi perjalanan hidup kita bersama."
+            }
+        ];
+
+        const messages = {
+            love: allMessages.slice(0, 4),
+            motivation: allMessages.slice(4, 8),
+            apology: allMessages.slice(8, 12),
+            prayer: allMessages.slice(12, 16)
+        };
+
+        let currentCategory = 'love';
+        let currentIndex = 0;
+        let musicPlaying = false;
+        let messageChangeInterval;
+
+        // Fungsi membuat bintang
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Fungsi membuat partikel cinta
+        function createLoveParticle() {
+            const particlesContainer = document.getElementById('loveParticles');
+            const particles = ['💕', '💖', '💗', '💝', '💘', '⭐', '🌟', '✨', '💫', '🌙'];
+            
+            const particle = document.createElement('div');
+            particle.className = 'love-particle';
+            particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            
+            particlesContainer.appendChild(particle);
+            
+            // Hapus setelah animasi selesai
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 16000);
+        }
+
+        // Fungsi menampilkan pesan dengan transisi halus
+        function displayCurrentMessage() {
+            const messageData = messages[currentCategory][currentIndex];
+            const loveMessage = document.getElementById('loveMessage');
+            const subMessage = document.getElementById('subMessage');
+            
+            // Mulai transisi keluar
+            loveMessage.style.opacity = '0';
+            loveMessage.style.transform = 'translateX(-100px) scale(0.8)';
+            loveMessage.style.filter = 'blur(5px)';
+            
+            subMessage.style.opacity = '0';
+            subMessage.style.transform = 'translateX(-100px) scale(0.8)';
+            subMessage.style.filter = 'blur(5px)';
+            
+            setTimeout(() => {
+                // Ubah teks
+                loveMessage.textContent = messageData.main;
+                subMessage.textContent = messageData.sub;
+                
+                // Reset posisi untuk masuk dari kanan
+                loveMessage.style.transform = 'translateX(100px) scale(0.8)';
+                subMessage.style.transform = 'translateX(100px) scale(0.8)';
+                
+                // Transisi masuk dengan delay untuk efek berurutan
+                setTimeout(() => {
+                    loveMessage.style.opacity = '1';
+                    loveMessage.style.transform = 'translateX(0px) scale(1)';
+                    loveMessage.style.filter = 'blur(0px)';
+                    
+                    setTimeout(() => {
+                        subMessage.style.opacity = '1';
+                        subMessage.style.transform = 'translateX(0px) scale(1)';
+                        subMessage.style.filter = 'blur(0px)';
+                    }, 200);
+                }, 100);
+            }, 600);
+        }
+
+        // Fungsi menampilkan pesan berdasarkan kategori
+        function showMessage(category) {
+            currentCategory = category;
+            currentIndex = 0;
+            displayCurrentMessage();
+            startAutoChange();
+        }
+
+        // Auto-change messages dengan durasi yang lebih panjang
+        function startAutoChange() {
+            // Clear interval yang ada
+            if (messageChangeInterval) {
+                clearInterval(messageChangeInterval);
+            }
+            
+            // Mulai interval baru dengan durasi 12 detik (tidak terlalu cepat, tidak terlalu lama)
+            messageChangeInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % messages[currentCategory].length;
+                displayCurrentMessage();
+            }, 12000);
+        }
+
+        // Event listeners untuk navigasi
+        function showLoveMessages() { showMessage('love'); }
+        function showMotivation() { showMessage('motivation'); }
+        function showApology() { showMessage('apology'); }
+        function showPrayer() { showMessage('prayer'); }
+
+        // Kontrol musik
+        function toggleMusic() {
+            const audio = document.getElementById('backgroundMusic');
+            const button = document.getElementById('musicButton');
+            
+            if (musicPlaying) {
+                audio.pause();
+                button.innerHTML = '🎵';
+                button.classList.remove('scale-110');
+                musicPlaying = false;
+            } else {
+                audio.play().then(() => {
+                    button.innerHTML = '⏸️';
+                    button.classList.add('scale-110');
+                    musicPlaying = true;
+                }).catch((error) => {
+                    console.log('Error playing audio:', error);
+                    alert('Pastikan file musik MP3 sudah tersedia di folder yang sama dengan HTML ini!');
+                });
+            }
+        }
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            displayCurrentMessage();
+            startAutoChange();
+            
+            // Buat partikel secara berkala
+            setInterval(createLoveParticle, 1500);
+            
+            // Auto play musik setelah delay
+            const audio = document.getElementById('backgroundMusic');
+            const button = document.getElementById('musicButton');
+            
+            setTimeout(() => {
+                audio.play().then(() => {
+                    button.innerHTML = '⏸️';
+                    button.classList.add('scale-110');
+                    musicPlaying = true;
+                }).catch((error) => {
+                    console.log('Autoplay diblokir:', error);
+                    button.innerHTML = '🎵';
+                    button.classList.add('animate-pulse');
+                });
+            }, 3000);
+        });
+
+        // Tambah efek hover pada container pesan
+        document.addEventListener('mousemove', (e) => {
+            const container = document.querySelector('.glowing-container');
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            container.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 182, 193, 0.3) 0%, rgba(255, 255, 255, 0.1) 50%)`;
+        });
+    </script>
+</body>
+</html>
